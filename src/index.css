@@ -1,105 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ═══════════════════════════════════════════
+   OBSIDIAN GRID — Industrial Cybernetics DS
+   All colors: HSL only
+═══════════════════════════════════════════ */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core Surfaces */
+    --background:      0 0% 2%;       /* #050505 true black */
+    --panel:           240 5% 4%;     /* #0a0a0c charcoal */
+    --panel-raised:    240 4% 7%;     /* slightly lighter panel */
+    --foreground:      0 0% 90%;      /* off-white text */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* System Colors */
+    --terminal:        142 70% 59%;   /* #4ade80 terminal green */
+    --terminal-dim:    142 50% 35%;   /* dimmed green */
+    --system-blue:     217 91% 60%;   /* #3b82f6 metric blue */
+    --warning:         38 93% 51%;    /* #f59e0b amber logs */
+    --error:           0 84% 60%;     /* #ef4444 critical */
+    --success:         142 70% 59%;   /* same as terminal */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* UI Variables */
+    --card:            240 5% 4%;
+    --card-foreground: 0 0% 90%;
+    --popover:         240 5% 4%;
+    --popover-foreground: 0 0% 90%;
+    --primary:         142 70% 59%;
+    --primary-foreground: 0 0% 2%;
+    --secondary:       240 4% 7%;
+    --secondary-foreground: 0 0% 70%;
+    --muted:           240 4% 10%;
+    --muted-foreground: 0 0% 45%;
+    --accent:          217 91% 60%;
+    --accent-foreground: 0 0% 2%;
+    --destructive:     0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border:          0 0% 12%;      /* 1px grid lines */
+    --input:           240 4% 7%;
+    --ring:            142 70% 59%;
+    --radius:          2px;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Typography */
+    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Courier New', monospace;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Sidebar (unused but required) */
+    --sidebar-background: 240 5% 4%;
+    --sidebar-foreground: 0 0% 70%;
+    --sidebar-primary: 142 70% 59%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 240 4% 7%;
+    --sidebar-accent-foreground: 0 0% 70%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 142 70% 59%;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    overflow: hidden;
   }
 
   body {
+    font-family: var(--font-mono);
     @apply bg-background text-foreground;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(0 0% 100% / 0.012) 2px,
+      hsl(0 0% 100% / 0.012) 4px
+    );
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--terminal-dim));
+    border-radius: 0;
+  }
+
+  ::selection {
+    background: hsl(var(--terminal) / 0.25);
+    color: hsl(var(--terminal));
   }
 }
+
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — Component Classes
+═══════════════════════════════════════════ */
+
+@layer components {
+
+  /* Panel */
+  .noc-panel {
+    background: hsl(var(--panel));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.04), 0 4px 0 hsl(0 0% 0% / 0.6);
+  }
+
+  /* Panel with scanline texture */
+  .noc-panel-textured {
+    @apply noc-panel;
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        hsl(0 0% 100% / 0.01) 3px,
+        hsl(0 0% 100% / 0.01) 4px
+      );
+  }
+
+  /* Label style */
+  .noc-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Status LED */
+  .noc-led-green {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: hsl(var(--terminal));
+    box-shadow: 0 0 6px hsl(var(--terminal) / 0.8);
+    animation: led-pulse 2s ease-in-out infinite;
+  }
+
+  .noc-led-blue {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: hsl(var(--system-blue));
+    box-shadow: 0 0 6px hsl(var(--system-blue) / 0.8);
+    animation: led-pulse 2s ease-in-out infinite;
+  }
+
+  .noc-led-amber {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: hsl(var(--warning));
+    box-shadow: 0 0 6px hsl(var(--warning) / 0.8);
+    animation: led-pulse-fast 1s ease-in-out infinite;
+  }
+
+  .noc-led-red {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: hsl(var(--error));
+    box-shadow: 0 0 8px hsl(var(--error) / 0.9);
+    animation: led-pulse-fast 0.6s ease-in-out infinite;
+  }
+
+  /* Terminal text */
+  .term-green  { color: hsl(var(--terminal)); }
+  .term-blue   { color: hsl(var(--system-blue)); }
+  .term-amber  { color: hsl(var(--warning)); }
+  .term-red    { color: hsl(var(--error)); }
+  .term-dim    { color: hsl(var(--muted-foreground)); }
+  .term-white  { color: hsl(var(--foreground)); }
+
+  /* Node box */
+  .arch-node {
+    @apply noc-panel;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.19, 1, 0.22, 1);
+    position: relative;
+  }
+
+  .arch-node:hover,
+  .arch-node.active {
+    border-color: hsl(var(--terminal));
+    box-shadow: 0 0 12px hsl(var(--terminal) / 0.2), inset 0 1px 0 hsl(var(--terminal) / 0.1);
+  }
+
+  /* Glitch effect */
+  .glitch {
+    animation: glitch 0.3s steps(2) forwards;
+  }
+
+  /* Metric value */
+  .metric-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .metric-val-sm {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════ */
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes led-pulse-fast {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes glitch {
+  0%   { filter: none; transform: translateX(0); }
+  25%  { filter: hue-rotate(90deg) saturate(2); transform: translateX(-2px); }
+  50%  { filter: hue-rotate(180deg) saturate(3); transform: translateX(2px); }
+  75%  { filter: hue-rotate(270deg) saturate(2); transform: translateX(-1px); }
+  100% { filter: none; transform: translateX(0); }
+}
+
+@keyframes scan-line {
+  0%   { top: 0; }
+  100% { top: 100%; }
+}
+
+@keyframes text-stream {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes boot-flash {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes packet-move {
+  0%   { offset-distance: 0%; opacity: 1; }
+  90%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.animate-caret       { animation: caret-blink 1s step-end infinite; }
+.animate-text-stream { animation: text-stream 0.15s ease-out both; }
+.animate-boot-flash  { animation: boot-flash 4s ease-in-out forwards; }
