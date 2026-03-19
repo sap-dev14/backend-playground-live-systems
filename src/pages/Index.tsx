@@ -153,7 +153,7 @@ export default function Index() {
             >
               <div className="flex items-center gap-3">
                 <span className="term-dim" style={{ fontSize: "0.6rem" }}>
-                  visitor@system:~$ {activeView.type !== "terminal" ? `[${activeView.type.toUpperCase()}${activeView.type === "dashboard" ? `:${(activeView as any).slug}` : ""}]` : "READY"}
+                  visitor@saptadeep-sys:~$ {activeView.type !== "terminal" ? `[${activeView.type.toUpperCase()}${activeView.type === "dashboard" ? `:${(activeView as any).slug}` : ""}]` : "READY"}
                 </span>
               </div>
               <div className="flex items-center gap-4">
@@ -161,7 +161,7 @@ export default function Index() {
                   LOAD ×{loadMultiplier.toFixed(1)}
                 </span>
                 <span className="term-dim" style={{ fontSize: "0.6rem" }}>
-                  4 SYSTEMS ONLINE
+                  4 SYSTEMS ONLINE · Kafka · Redis · Temporal
                 </span>
                 <span className="term-green" style={{ fontSize: "0.6rem" }}>
                   ● OPERATIONAL
