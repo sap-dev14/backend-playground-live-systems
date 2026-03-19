@@ -29,7 +29,7 @@ function formatUptime(seconds: number) {
 
 interface Props {
   startTime: number;
-  cpuLoad: number; // 0–100
+  cpuLoad: number;
 }
 
 export default function TopBar({ startTime, cpuLoad }: Props) {
@@ -51,12 +51,14 @@ export default function TopBar({ startTime, cpuLoad }: Props) {
         <div className="flex items-center gap-2">
           <div className="noc-led-green" />
           <span className="term-green text-xs font-mono font-semibold tracking-widest uppercase">
-            NOC // SYS_ARCH
+            NOC // saptadeep-sys
           </span>
         </div>
         <span className="term-dim text-xs font-mono">v2.4.0</span>
         <span className="term-dim text-xs font-mono">|</span>
-        <span className="term-dim text-xs font-mono">4 NODES ONLINE</span>
+        <span className="term-dim text-xs font-mono">4 SYSTEMS ONLINE</span>
+        <span className="term-dim text-xs font-mono">|</span>
+        <span className="term-dim text-xs font-mono hidden lg:inline">Kafka · Redis · Temporal · BullMQ</span>
       </div>
 
       {/* Center: Metrics */}

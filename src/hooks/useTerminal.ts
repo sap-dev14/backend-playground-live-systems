@@ -22,11 +22,17 @@ export function useTerminal() {
       id: entryId++,
       type: "system",
       content: [
-        "SYSTEM_ARCHITECT_V2.4: INITIALIZED. STANDING BY FOR COMMANDS.",
+        "visitor@saptadeep-sys:~$ SYSTEM INITIALIZED. STANDING BY FOR COMMANDS.",
+        "",
+        "  ┌──────────────────────────────────────────────────┐",
+        "  │  NOC Control Surface — saptadeep-sys v2.4.0      │",
+        "  │  4 systems operational · Kafka · Redis · Temporal │",
+        "  └──────────────────────────────────────────────────┘",
         "",
         "  Type 'help' to list all commands",
         "  Type 'about' for engineer profile",
-        "  Type 'projects' to list deployed systems",
+        "  Type 'projects' to explore deployed systems",
+        "  Type 'open second-brain' to inspect architecture",
         "",
       ],
     },
@@ -40,7 +46,6 @@ export function useTerminal() {
     (input: string) => {
       const trimmed = input.trim();
 
-      // Record command
       if (trimmed) {
         setCmdHistory(prev => [trimmed, ...prev.slice(0, 49)]);
       }
@@ -49,7 +54,7 @@ export function useTerminal() {
       // Add input line to history
       setHistory(prev => [
         ...prev,
-        { id: entryId++, type: "input", content: [`visitor@system:~$ ${input}`] },
+        { id: entryId++, type: "input", content: [`visitor@saptadeep-sys:~$ ${input}`] },
       ]);
 
       const result = parse(input);
@@ -75,7 +80,7 @@ export function useTerminal() {
           if (result.view === "dashboard" && result.payload) {
             setHistory(prev => [
               ...prev,
-              { id: entryId++, type: "output", content: [`$ opening system: ${result.payload}...`, `  [DASHBOARD LOADED]`] },
+              { id: entryId++, type: "output", content: [`$ opening system: ${result.payload}...`, `  [DASHBOARD LOADED]` ] },
             ]);
             setActiveView({ type: "dashboard", slug: result.payload! });
           } else if (result.view === "monitor") {

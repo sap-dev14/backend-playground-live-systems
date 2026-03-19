@@ -3,28 +3,25 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const BOOT_LINES = [
   { text: "BIOS v2.4.0 [UEFI SECURE BOOT ENABLED]", delay: 0 },
-  { text: "Initializing kernel... linux-6.7.2-arch", delay: 300 },
-  { text: "Starting container runtime... [dockerd OK]", delay: 700 },
-  { text: "Mounting volumes...", delay: 1000 },
-  { text: "  /dev/sda1 → /          [OK]", delay: 1200 },
-  { text: "  /dev/sda2 → /data       [OK]", delay: 1350 },
-  { text: "Connecting to distributed nodes...", delay: 1600 },
-  { text: "  node-01.internal  10.0.0.1  ● ONLINE", delay: 1850 },
-  { text: "  node-02.internal  10.0.0.2  ● ONLINE", delay: 2050 },
-  { text: "  node-03.internal  10.0.0.3  ● ONLINE", delay: 2250 },
-  { text: "Bootstrapping microservices...", delay: 2500 },
-  { text: "  chat-system      [STARTED]", delay: 2700 },
-  { text: "  ai-assistant     [STARTED]", delay: 2850 },
-  { text: "  contest-tracker  [STARTED]", delay: 3000 },
-  { text: "  edtech-platform  [STARTED]", delay: 3150 },
-  { text: "Configuring Redis cluster... [OK]", delay: 3350 },
-  { text: "Starting Kafka broker... [OK]", delay: 3550 },
-  { text: "Running health checks...", delay: 3750 },
-  { text: "  4/4 systems OPERATIONAL", delay: 3950 },
-  { text: "", delay: 4200 },
-  { text: "████████████████████████ 100%", delay: 4400 },
-  { text: "", delay: 4600 },
-  { text: "SYSTEM READY.", delay: 4700 },
+  { text: "Initializing kernel... linux-6.7.2-arch                [OK]", delay: 300 },
+  { text: "Starting container runtime (Docker)...                 [OK]", delay: 650 },
+  { text: "Mounting distributed nodes...", delay: 950 },
+  { text: "  /dev/sda1 → /           [OK]", delay: 1100 },
+  { text: "  /dev/sda2 → /data        [OK]", delay: 1250 },
+  { text: "Connecting to Kafka cluster (3 brokers)...             [OK]", delay: 1500 },
+  { text: "Warming Redis cache (LRU eviction policy)...           [OK]", delay: 1800 },
+  { text: "Booting microservices...", delay: 2100 },
+  { text: "  second-brain             [STARTED]", delay: 2300 },
+  { text: "  ai-assistant-backend     [STARTED]", delay: 2450 },
+  { text: "  ezdocs                   [STARTED]", delay: 2600 },
+  { text: "  rapidrest                [STARTED]", delay: 2750 },
+  { text: "Loading Temporal workflow engine...                    [OK]", delay: 3000 },
+  { text: "Running health checks...", delay: 3300 },
+  { text: "  4/4 systems OPERATIONAL", delay: 3500 },
+  { text: "", delay: 3750 },
+  { text: "████████████████████████████████████████████ 100%", delay: 3900 },
+  { text: "", delay: 4100 },
+  { text: "SYSTEM READY. Welcome, visitor.", delay: 4200 },
 ];
 
 interface Props {
@@ -78,10 +75,10 @@ export default function BootSequence({ onComplete }: Props) {
             {/* Header */}
             <div className="mb-8 border border-terminal/30 p-4">
               <div className="term-green text-xs uppercase tracking-widest mb-1">
-                ■ SYSTEM BOOT — NOC CONTROL SURFACE v2.4.0
+                ■ SYSTEM BOOT — NOC CONTROL SURFACE · saptadeep-sys v2.4.0
               </div>
               <div className="term-dim text-xs">
-                Architecture: x86_64 | Memory: 32GB DDR5 | Cores: 16
+                Architecture: x86_64 | Memory: 32GB DDR5 | Cores: 16 | Owner: Saptadeep Sen
               </div>
             </div>
 
@@ -95,7 +92,7 @@ export default function BootSequence({ onComplete }: Props) {
                   transition={{ duration: 0.1 }}
                   className="text-xs font-mono leading-relaxed"
                   style={{
-                    color: line.includes("STARTED") || line.includes("OK") || line.includes("ONLINE") || line.includes("OPERATIONAL")
+                    color: line.includes("STARTED") || line.includes("[OK]") || line.includes("ONLINE") || line.includes("OPERATIONAL")
                       ? "hsl(var(--terminal))"
                       : line.includes("READY") || line.includes("100%")
                       ? "hsl(var(--terminal))"

@@ -10,6 +10,7 @@ const nodeColors: Record<ArchNode["type"], string> = {
   cache:    "hsl(217 91% 70%)",
   queue:    "hsl(var(--error))",
   external: "hsl(var(--muted-foreground))",
+  storage:  "hsl(var(--warning))",
 };
 
 const typeLabels: Record<ArchNode["type"], string> = {
@@ -20,6 +21,7 @@ const typeLabels: Record<ArchNode["type"], string> = {
   cache:    "CACHE",
   queue:    "QUEUE",
   external: "EXTERN",
+  storage:  "STORE",
 };
 
 interface Pos { x: number; y: number }
