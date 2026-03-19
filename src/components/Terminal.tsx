@@ -17,15 +17,21 @@ function lineColor(entry: TerminalEntry, line: string): string {
   if (entry.type === "system") return "hsl(var(--terminal))";
   if (entry.type === "input") return "hsl(var(--foreground))";
   // Output line coloring
-  if (line.startsWith("  [PROD]") || line.includes("● OPERATIONAL")) return "hsl(var(--terminal))";
-  if (line.includes("[INFO]") || line.includes("[OK]")) return "hsl(var(--terminal))";
-  if (line.includes("[WARN]") || line.includes("[KAFKA]") || line.includes("[CACHE")) return "hsl(var(--warning))";
+  if (line.includes("[ACTIVE]") || line.includes("[PROD]") || line.includes("● OPERATIONAL")) return "hsl(var(--terminal))";
+  if (line.includes("[INFO]") || line.includes("[OK]") || line.includes("[DONE]")) return "hsl(var(--terminal))";
+  if (line.includes("[WARN]") || line.includes("[KAFKA]") || line.includes("[CACHE") || line.includes("[QUEUE]")) return "hsl(var(--warning))";
   if (line.includes("[ERROR]") || line.includes("[FAIL]")) return "hsl(var(--error))";
-  if (line.includes("[DB]") || line.includes("[REDIS]")) return "hsl(var(--system-blue))";
+  if (line.includes("[DB]") || line.includes("[REDIS]") || line.includes("[MONGO]")) return "hsl(var(--system-blue))";
+  if (line.includes("[PREV]")) return "hsl(var(--muted-foreground))";
   if (line.startsWith("  >>") || line.startsWith("  TIP")) return "hsl(var(--system-blue))";
   if (line.includes("OPERATIONAL") || line.includes("STARTED") || line.includes("ONLINE")) return "hsl(var(--terminal))";
   if (line.includes("███") || line.includes("░░")) return "hsl(var(--terminal))";
-  if (line.startsWith("  ═") || line.startsWith("  ─") || line.startsWith("  ┌") || line.startsWith("  └") || line.startsWith("  │")) return "hsl(var(--border))/50";
+  if (line.startsWith("  ═") || line.startsWith("  ─") || line.startsWith("  ┌") || line.startsWith("  └") || line.startsWith("  │") || line.startsWith("  ╔") || line.startsWith("  ╚") || line.startsWith("  ║")) return "hsl(var(--border))";
+  if (line.includes("[PROFILE]") || line.includes("[LOCATION]") || line.includes("[ROLE]") || line.includes("[BIO]")) return "hsl(var(--system-blue))";
+  if (line.includes("[EDUCATION]") || line.includes("[COMPETITIVE]") || line.includes("[LINKS]")) return "hsl(var(--warning))";
+  if (line.includes("[LANGUAGES]") || line.includes("[BACKEND]") || line.includes("[DATABASES]") || line.includes("[MESSAGING]") || line.includes("[CONCEPTS]")) return "hsl(var(--system-blue))";
+  if (line.includes("[System]")) return "hsl(var(--terminal))";
+  if (line.includes("►")) return "hsl(var(--foreground))";
   return "hsl(var(--muted-foreground))";
 }
 
@@ -79,7 +85,7 @@ export default function Terminal({ history, onExecute, onNavigateHistory, inputR
           <div className="noc-led-green" />
           <span className="noc-label">TERMINAL</span>
         </div>
-        <span className="term-dim text-xs">bash 5.2.0 · visitor@system</span>
+        <span className="term-dim text-xs">bash 5.2.0 · visitor@saptadeep-sys</span>
       </div>
 
       {/* Output */}
@@ -115,7 +121,7 @@ export default function Terminal({ history, onExecute, onNavigateHistory, inputR
         style={{ background: "hsl(var(--panel))" }}
       >
         <span className="term-green text-xs font-semibold whitespace-nowrap">
-          visitor@system:~$
+          visitor@saptadeep-sys:~$
         </span>
         <div className="relative flex-1 flex items-center">
           <input

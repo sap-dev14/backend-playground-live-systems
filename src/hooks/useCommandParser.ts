@@ -5,6 +5,7 @@ import {
   SKILLS_LINES,
   PROJECTS_LINES,
   EXPERIENCE_LINES,
+  ACHIEVEMENTS_LINES,
   CONTACT_LINES,
   RESUME_LINES,
   COMMANDS,
@@ -24,12 +25,13 @@ export function useCommandParser() {
           "$ man terminal",
           "",
           "  AVAILABLE COMMANDS",
-          "  ─────────────────────────────────────────────",
+          "  ─────────────────────────────────────────────────────",
           ...COMMANDS.map(c =>
-            `  ${(c.usage || c.name).padEnd(22)} ${c.description}`
+            `  ${(c.usage || c.name).padEnd(28)} ${c.description}`
           ),
           "",
           "  TIP: use ↑ ↓ arrows to navigate history",
+          "  TIP: press TAB to autocomplete commands",
         ];
         return { type: "text", lines };
       }
@@ -45,6 +47,9 @@ export function useCommandParser() {
 
       case "experience":
         return { type: "text", lines: EXPERIENCE_LINES };
+
+      case "achievements":
+        return { type: "text", lines: ACHIEVEMENTS_LINES };
 
       case "monitor":
         return { type: "view", view: "monitor" };
@@ -65,7 +70,7 @@ export function useCommandParser() {
         if (!args[0]) {
           return {
             type: "error",
-            message: "open: missing system name. Try: open chat-system",
+            message: "open: missing system name. Try: open second-brain",
           };
         }
         const slug = args[0].toLowerCase();
