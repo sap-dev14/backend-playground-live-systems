@@ -70,9 +70,9 @@ export default function MonitorDashboard({ onClose, cpuLoad }: Props) {
         <div className="grid grid-cols-4 gap-2">
           {[
             { label: "SYSTEMS ONLINE", value: "4/4", color: "hsl(var(--terminal))" },
-            { label: "TOTAL RPS", value: "1.2K", color: "hsl(var(--terminal))" },
-            { label: "GLOBAL P99", value: `${(38 + cpuLoad * 0.3).toFixed(0)}ms`, color: cpuLoad > 70 ? "hsl(var(--warning))" : "hsl(var(--terminal))" },
-            { label: "ERROR RATE", value: `${(0.4 + cpuLoad * 0.02).toFixed(2)}%`, color: cpuLoad > 80 ? "hsl(var(--error))" : "hsl(var(--warning))" },
+            { label: "TOTAL RPS", value: "117/s", color: "hsl(var(--terminal))" },
+            { label: "GLOBAL P99", value: `${(49 + cpuLoad * 0.3).toFixed(0)}ms`, color: cpuLoad > 70 ? "hsl(var(--warning))" : "hsl(var(--terminal))" },
+            { label: "ERROR RATE", value: `${(0.01 + cpuLoad * 0.005).toFixed(3)}%`, color: cpuLoad > 80 ? "hsl(var(--error))" : "hsl(var(--warning))" },
           ].map(kpi => (
             <div key={kpi.label} className="noc-panel p-3">
               <div className="noc-label mb-2">{kpi.label}</div>
@@ -82,6 +82,7 @@ export default function MonitorDashboard({ onClose, cpuLoad }: Props) {
             </div>
           ))}
         </div>
+
 
         {/* Per-system status */}
         <div>
