@@ -102,14 +102,33 @@ export default function ArchitectureView({ system, onNodeClick, activeNode }: Pr
                   animate={{ opacity: focusId && !isHighlighted ? 0.15 : 0.7 }}
                   transition={{ duration: 0.2 }}
                 />
-                {/* Animated packet */}
+                {/* Continuous packet flow on every connection */}
+                <motion.circle
+                  r={isHighlighted ? 3 : 2}
+                  fill={isHighlighted ? "hsl(var(--terminal))" : "hsl(var(--system-blue))"}
+                  opacity={focusId && !isHighlighted ? 0.3 : isHighlighted ? 1 : 0.7}
+                  initial={{ offsetDistance: "0%" } as any}
+                  animate={{ offsetDistance: "100%" } as any}
+                  transition={{
+                    duration: isHighlighted ? 1.2 : 2.4 + ((from.x + to.y) % 7) * 0.15,
+                    repeat: Infinity,
+                    ease: "linear",
+                    delay: ((from.x + to.x) % 13) * 0.12,
+                  }}
+                  style={{
+                    offsetPath: `path('M ${from.x} ${from.y} L ${to.x} ${to.y}')`,
+                    filter: isHighlighted ? "drop-shadow(0 0 4px hsl(var(--terminal)))" : "none",
+                  } as any}
+                />
+                {/* Secondary packet for highlighted connections (denser flow) */}
                 {isHighlighted && (
                   <motion.circle
-                    r={3}
+                    r={2}
                     fill="hsl(var(--terminal))"
+                    opacity={0.7}
                     initial={{ offsetDistance: "0%" } as any}
                     animate={{ offsetDistance: "100%" } as any}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+                    transition={{ duration: 1.2, repeat: Infinity, ease: "linear", delay: 0.6 }}
                     style={{
                       offsetPath: `path('M ${from.x} ${from.y} L ${to.x} ${to.y}')`,
                     } as any}
