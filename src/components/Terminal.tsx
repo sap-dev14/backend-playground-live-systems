@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import { TerminalEntry, ActiveView } from "@/hooks/useTerminal";
 import { COMMAND_NAMES, SYSTEM_SLUGS } from "@/data/commands";
+import TypedLine from "./TypedLine";
+import ContactForm from "./ContactForm";
 
 interface Props {
   history: TerminalEntry[];
@@ -10,6 +12,9 @@ interface Props {
   onNavigateHistory: (dir: "up" | "down", current: string) => string;
   onCloseView: () => void;
   inputRef: React.RefObject<HTMLInputElement>;
+  contactFormOpen?: boolean;
+  onSubmitContact?: (name: string, email: string, message: string) => void;
+  onCancelContact?: () => void;
 }
 
 function lineColor(entry: TerminalEntry, line: string): string {
