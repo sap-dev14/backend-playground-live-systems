@@ -7,8 +7,9 @@ export type CommandResult =
   | { type: "view"; view: "about" | "skills" | "projects" | "experience" | "monitor" | "api" | "dashboard"; payload?: string }
   | { type: "clear" }
   | { type: "error"; message: string }
-  | { type: "download"; filename: string }
-  | { type: "contact" };
+  | { type: "download"; filename: string; url: string }
+  | { type: "contact-form" }
+  | { type: "theme"; mode: "crt" | "default" };
 
 export interface Command {
   name: string;
@@ -18,6 +19,7 @@ export interface Command {
 
 export const COMMANDS: Command[] = [
   { name: "help",          description: "List all available commands" },
+  { name: "whoami",        description: "Engineer identity banner" },
   { name: "about",         description: "Backend engineer profile" },
   { name: "skills",        description: "Tech stack and capabilities" },
   { name: "projects",      description: "List all deployed systems" },
@@ -26,14 +28,15 @@ export const COMMANDS: Command[] = [
   { name: "open <name>",   description: "Open system dashboard",  usage: "open second-brain" },
   { name: "monitor",       description: "Global monitoring dashboard" },
   { name: "api",           description: "API explorer interface" },
-  { name: "resume",        description: "View / download resume" },
-  { name: "contact",       description: "Contact information" },
+  { name: "resume",        description: "Download resume PDF" },
+  { name: "contact",       description: "Contact info ('contact --send' to message)" },
+  { name: "theme <mode>",  description: "Toggle CRT effect", usage: "theme crt | theme default" },
   { name: "clear",         description: "Clear terminal output" },
 ];
 
 export const COMMAND_NAMES = [
-  "help", "about", "skills", "projects", "experience", "achievements",
-  "open", "monitor", "api", "resume", "contact", "clear",
+  "help", "whoami", "about", "skills", "projects", "experience", "achievements",
+  "open", "monitor", "api", "resume", "contact", "theme", "clear",
 ];
 
 export const SYSTEM_SLUGS = [
@@ -224,6 +227,8 @@ export const CONTACT_LINES = [
   "  PREF      : Kafka · Redis · Node.js · System Design · APIs",
   "",
   "  Response SLA: <24h",
+  "",
+  "  >> run 'contact --send' to compose a message in-terminal",
 ];
 
 export const RESUME_LINES = [
@@ -235,6 +240,35 @@ export const RESUME_LINES = [
   "  Role     : Backend Engineer — Distributed Systems",
   "  Updated  : 2025",
   "",
-  "  >> resume available at: github.com/Saptadeep717",
-  "  >> reach out via: saptadeep.sen14@gmail.com",
+  "  >> downloading saptadeep_sen_resume.pdf ...",
+  "  >> [OK] transfer complete — check your downloads",
+];
+
+export const WHOAMI_LINES = [
+  "  ███████╗ █████╗ ██████╗ ████████╗ █████╗ ██████╗ ███████╗███████╗██████╗ ",
+  "  ██╔════╝██╔══██╗██╔══██╗╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██╔════╝██╔══██╗",
+  "  ███████╗███████║██████╔╝   ██║   ███████║██║  ██║█████╗  █████╗  ██████╔╝",
+  "  ╚════██║██╔══██║██╔═══╝    ██║   ██╔══██║██║  ██║██╔══╝  ██╔══╝  ██╔═══╝ ",
+  "  ███████║██║  ██║██║        ██║   ██║  ██║██████╔╝███████╗███████╗██║     ",
+  "  ╚══════╝╚═╝  ╚═╝╚═╝        ╚═╝   ╚═╝  ╚═╝╚═════╝ ╚══════╝╚══════╝╚═╝     ",
+  "",
+  "  uid=1000(saptadeep) gid=1000(engineers) groups=1000(engineers),27(distributed-sys),42(kafka),99(redis)",
+  "  shell=/bin/bash · home=/home/saptadeep · location=Bengaluru, IN",
+  "  role=Software Development Engineer @ Reckonsys Tech Labs",
+  "  specialty=distributed systems · event-driven architecture · high-concurrency backends",
+  "",
+  "  >> type 'about' for full profile",
+];
+
+export const THEME_CRT_LINES = [
+  "$ theme crt",
+  "  [VFX] enabling CRT scanline + vignette overlay",
+  "  [OK]  rendering at 60Hz refresh — phosphor green tube engaged",
+  "  >> run 'theme default' to disable",
+];
+
+export const THEME_DEFAULT_LINES = [
+  "$ theme default",
+  "  [VFX] disabling CRT overlay",
+  "  [OK]  flat panel mode restored",
 ];

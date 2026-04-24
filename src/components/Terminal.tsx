@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import { TerminalEntry, ActiveView } from "@/hooks/useTerminal";
 import { COMMAND_NAMES, SYSTEM_SLUGS } from "@/data/commands";
+import TypedLine from "./TypedLine";
+import ContactForm from "./ContactForm";
 
 interface Props {
   history: TerminalEntry[];
@@ -10,6 +12,9 @@ interface Props {
   onNavigateHistory: (dir: "up" | "down", current: string) => string;
   onCloseView: () => void;
   inputRef: React.RefObject<HTMLInputElement>;
+  contactFormOpen?: boolean;
+  onSubmitContact?: (name: string, email: string, message: string) => void;
+  onCancelContact?: () => void;
 }
 
 function lineColor(entry: TerminalEntry, line: string): string {
@@ -35,14 +40,14 @@ function lineColor(entry: TerminalEntry, line: string): string {
   return "hsl(var(--muted-foreground))";
 }
 
-export default function Terminal({ history, onExecute, onNavigateHistory, inputRef }: Props) {
+export default function Terminal({ history, onExecute, onNavigateHistory, inputRef, contactFormOpen, onSubmitContact, onCancelContact }: Props) {
   const [input, setInput] = useState("");
   const [suggestion, setSuggestion] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [history]);
+  }, [history, contactFormOpen]);
 
   // Auto-complete
   useEffect(() => {
@@ -97,64 +102,78 @@ export default function Terminal({ history, onExecute, onNavigateHistory, inputR
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.08 }}
           >
-            {entry.content.map((line, i) => (
+            {entry.type === "typed" ? (
               <div
-                key={i}
                 className="leading-relaxed whitespace-pre"
-                style={{
-                  color: lineColor(entry, line),
-                  fontWeight: entry.type === "input" ? 500 : 400,
-                  fontSize: "0.7rem",
-                }}
+                style={{ color: "hsl(var(--terminal))", fontWeight: 500, fontSize: "0.72rem" }}
               >
-                {line || "\u00A0"}
+                <TypedLine text={entry.content[0] || ""} speed={28} />
               </div>
-            ))}
+            ) : (
+              entry.content.map((line, i) => (
+                <div
+                  key={i}
+                  className="leading-relaxed whitespace-pre"
+                  style={{
+                    color: lineColor(entry, line),
+                    fontWeight: entry.type === "input" ? 500 : 400,
+                    fontSize: "0.7rem",
+                  }}
+                >
+                  {line || "\u00A0"}
+                </div>
+              ))
+            )}
           </motion.div>
         ))}
+        {contactFormOpen && onSubmitContact && onCancelContact && (
+          <ContactForm onSubmit={onSubmitContact} onCancel={onCancelContact} />
+        )}
         <div ref={bottomRef} />
       </div>
 
       {/* Input line */}
-      <div
-        className="flex items-center gap-2 px-3 py-2 border-t border-border shrink-0"
-        style={{ background: "hsl(var(--panel))" }}
-      >
-        <span className="term-green text-xs font-semibold whitespace-nowrap">
-          visitor@saptadeep-sys:~$
-        </span>
-        <div className="relative flex-1 flex items-center">
-          <input
-            ref={inputRef}
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={handleKey}
-            className="bg-transparent outline-none term-white text-xs font-mono w-full z-10 relative"
-            spellCheck={false}
-            autoComplete="off"
-            autoCapitalize="off"
-          />
-          {/* Ghost suggestion */}
-          {suggestion && (
-            <span
-              className="absolute left-0 pointer-events-none text-xs font-mono select-none"
-              style={{ color: "hsl(var(--muted-foreground))", paddingLeft: `${input.length}ch` }}
-            >
-              {suggestion}
-            </span>
-          )}
-          {/* Caret */}
-          {!input && (
-            <span
-              className="inline-block w-1.5 h-3 ml-0.5 animate-caret"
-              style={{ background: "hsl(var(--terminal))" }}
+      {!contactFormOpen && (
+        <div
+          className="flex items-center gap-2 px-3 py-2 border-t border-border shrink-0"
+          style={{ background: "hsl(var(--panel))" }}
+        >
+          <span className="term-green text-xs font-semibold whitespace-nowrap">
+            visitor@saptadeep-sys:~$
+          </span>
+          <div className="relative flex-1 flex items-center">
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={handleKey}
+              className="bg-transparent outline-none term-white text-xs font-mono w-full z-10 relative"
+              spellCheck={false}
+              autoComplete="off"
+              autoCapitalize="off"
             />
+            {/* Ghost suggestion */}
+            {suggestion && (
+              <span
+                className="absolute left-0 pointer-events-none text-xs font-mono select-none"
+                style={{ color: "hsl(var(--muted-foreground))", paddingLeft: `${input.length}ch` }}
+              >
+                {suggestion}
+              </span>
+            )}
+            {/* Caret */}
+            {!input && (
+              <span
+                className="inline-block w-1.5 h-3 ml-0.5 animate-caret"
+                style={{ background: "hsl(var(--terminal))" }}
+              />
+            )}
+          </div>
+          {suggestion && (
+            <span className="term-dim text-xs shrink-0">[TAB]</span>
           )}
         </div>
-        {suggestion && (
-          <span className="term-dim text-xs shrink-0">[TAB]</span>
-        )}
-      </div>
+      )}
     </div>
   );
 }

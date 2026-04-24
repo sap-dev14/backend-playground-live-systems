@@ -1,5 +1,6 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
 import BootSequence from "@/components/BootSequence";
 import TopBar from "@/components/TopBar";
 import Terminal from "@/components/Terminal";
@@ -31,7 +32,18 @@ export default function Index() {
     navigateHistory,
     closeView,
     inputRef,
+    theme,
+    contactFormOpen,
+    submitContact,
+    cancelContact,
   } = useTerminal();
+
+  // Apply CRT class on body
+  useEffect(() => {
+    if (theme === "crt") document.body.classList.add("crt-active");
+    else document.body.classList.remove("crt-active");
+    return () => document.body.classList.remove("crt-active");
+  }, [theme]);
 
   const handleTriggerFailure = useCallback(() => {
     setGlitching(true);
@@ -112,39 +124,58 @@ export default function Index() {
               }}
             />
 
-            {/* Main grid */}
-            <div className="flex flex-1 overflow-hidden">
-              {/* Left: Terminal (30%) */}
-              <div
-                className="flex flex-col border-r border-border shrink-0"
-                style={{
-                  width: stageContent ? "30%" : "100%",
-                  transition: "width 0.3s cubic-bezier(0.19,1,0.22,1)",
-                }}
-              >
-                <Terminal
-                  history={history}
-                  activeView={activeView}
-                  onExecute={execute}
-                  onNavigateHistory={navigateHistory}
-                  onCloseView={closeView}
-                  inputRef={inputRef}
-                />
-              </div>
-
-              {/* Right: Stage (70%) */}
-              {stageContent && (
-                <motion.div
-                  className="flex-1 overflow-hidden"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 20 }}
-                  transition={{ duration: 0.3, ease: [0.19, 1, 0.22, 1] }}
-                >
-                  {stageContent}
-                </motion.div>
+            {/* Main grid — resizable when stage is open */}
+            <div className="flex-1 overflow-hidden">
+              {stageContent ? (
+                <ResizablePanelGroup direction="horizontal" className="h-full">
+                  <ResizablePanel defaultSize={32} minSize={20} maxSize={70} className="flex flex-col">
+                    <Terminal
+                      history={history}
+                      activeView={activeView}
+                      onExecute={execute}
+                      onNavigateHistory={navigateHistory}
+                      onCloseView={closeView}
+                      inputRef={inputRef}
+                      contactFormOpen={contactFormOpen}
+                      onSubmitContact={submitContact}
+                      onCancelContact={cancelContact}
+                    />
+                  </ResizablePanel>
+                  <ResizableHandle
+                    withHandle
+                    className="bg-border hover:bg-terminal/30 transition-colors"
+                  />
+                  <ResizablePanel defaultSize={68} minSize={30}>
+                    <motion.div
+                      className="h-full overflow-hidden"
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 20 }}
+                      transition={{ duration: 0.3, ease: [0.19, 1, 0.22, 1] }}
+                    >
+                      {stageContent}
+                    </motion.div>
+                  </ResizablePanel>
+                </ResizablePanelGroup>
+              ) : (
+                <div className="h-full flex flex-col">
+                  <Terminal
+                    history={history}
+                    activeView={activeView}
+                    onExecute={execute}
+                    onNavigateHistory={navigateHistory}
+                    onCloseView={closeView}
+                    inputRef={inputRef}
+                    contactFormOpen={contactFormOpen}
+                    onSubmitContact={submitContact}
+                    onCancelContact={cancelContact}
+                  />
+                </div>
               )}
             </div>
+
+            {/* CRT overlay */}
+            {theme === "crt" && <div className="crt-overlay" />}
 
             {/* Status bar */}
             <div
