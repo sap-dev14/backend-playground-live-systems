@@ -8,6 +8,9 @@ import {
   ACHIEVEMENTS_LINES,
   CONTACT_LINES,
   RESUME_LINES,
+  WHOAMI_LINES,
+  THEME_CRT_LINES,
+  THEME_DEFAULT_LINES,
   COMMANDS,
   SYSTEM_SLUGS,
 } from "@/data/commands";
@@ -32,9 +35,13 @@ export function useCommandParser() {
           "",
           "  TIP: use ↑ ↓ arrows to navigate history",
           "  TIP: press TAB to autocomplete commands",
+          "  TIP: try 'whoami', 'theme crt', or 'contact --send'",
         ];
         return { type: "text", lines };
       }
+
+      case "whoami":
+        return { type: "text", lines: WHOAMI_LINES };
 
       case "about":
         return { type: "text", lines: ABOUT_LINES };
@@ -57,11 +64,29 @@ export function useCommandParser() {
       case "api":
         return { type: "view", view: "api" };
 
-      case "contact":
+      case "contact": {
+        if (args[0] === "--send" || args[0] === "-s") {
+          return { type: "contact-form" };
+        }
         return { type: "text", lines: CONTACT_LINES };
+      }
 
       case "resume":
-        return { type: "text", lines: RESUME_LINES };
+        return {
+          type: "download",
+          filename: "saptadeep_sen_resume.pdf",
+          url: "/saptadeep_sen_resume.pdf",
+        };
+
+      case "theme": {
+        const mode = args[0];
+        if (mode === "crt") return { type: "theme", mode: "crt" };
+        if (mode === "default" || mode === "off") return { type: "theme", mode: "default" };
+        return {
+          type: "error",
+          message: "theme: usage — theme crt | theme default",
+        };
+      }
 
       case "clear":
         return { type: "clear" };
