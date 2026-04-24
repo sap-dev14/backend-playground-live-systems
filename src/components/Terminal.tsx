@@ -133,45 +133,47 @@ export default function Terminal({ history, onExecute, onNavigateHistory, inputR
       </div>
 
       {/* Input line */}
-      <div
-        className="flex items-center gap-2 px-3 py-2 border-t border-border shrink-0"
-        style={{ background: "hsl(var(--panel))" }}
-      >
-        <span className="term-green text-xs font-semibold whitespace-nowrap">
-          visitor@saptadeep-sys:~$
-        </span>
-        <div className="relative flex-1 flex items-center">
-          <input
-            ref={inputRef}
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={handleKey}
-            className="bg-transparent outline-none term-white text-xs font-mono w-full z-10 relative"
-            spellCheck={false}
-            autoComplete="off"
-            autoCapitalize="off"
-          />
-          {/* Ghost suggestion */}
-          {suggestion && (
-            <span
-              className="absolute left-0 pointer-events-none text-xs font-mono select-none"
-              style={{ color: "hsl(var(--muted-foreground))", paddingLeft: `${input.length}ch` }}
-            >
-              {suggestion}
-            </span>
-          )}
-          {/* Caret */}
-          {!input && (
-            <span
-              className="inline-block w-1.5 h-3 ml-0.5 animate-caret"
-              style={{ background: "hsl(var(--terminal))" }}
+      {!contactFormOpen && (
+        <div
+          className="flex items-center gap-2 px-3 py-2 border-t border-border shrink-0"
+          style={{ background: "hsl(var(--panel))" }}
+        >
+          <span className="term-green text-xs font-semibold whitespace-nowrap">
+            visitor@saptadeep-sys:~$
+          </span>
+          <div className="relative flex-1 flex items-center">
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={handleKey}
+              className="bg-transparent outline-none term-white text-xs font-mono w-full z-10 relative"
+              spellCheck={false}
+              autoComplete="off"
+              autoCapitalize="off"
             />
+            {/* Ghost suggestion */}
+            {suggestion && (
+              <span
+                className="absolute left-0 pointer-events-none text-xs font-mono select-none"
+                style={{ color: "hsl(var(--muted-foreground))", paddingLeft: `${input.length}ch` }}
+              >
+                {suggestion}
+              </span>
+            )}
+            {/* Caret */}
+            {!input && (
+              <span
+                className="inline-block w-1.5 h-3 ml-0.5 animate-caret"
+                style={{ background: "hsl(var(--terminal))" }}
+              />
+            )}
+          </div>
+          {suggestion && (
+            <span className="term-dim text-xs shrink-0">[TAB]</span>
           )}
         </div>
-        {suggestion && (
-          <span className="term-dim text-xs shrink-0">[TAB]</span>
-        )}
-      </div>
+      )}
     </div>
   );
 }
