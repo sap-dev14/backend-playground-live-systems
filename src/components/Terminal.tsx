@@ -102,21 +102,33 @@ export default function Terminal({ history, onExecute, onNavigateHistory, inputR
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.08 }}
           >
-            {entry.content.map((line, i) => (
+            {entry.type === "typed" ? (
               <div
-                key={i}
                 className="leading-relaxed whitespace-pre"
-                style={{
-                  color: lineColor(entry, line),
-                  fontWeight: entry.type === "input" ? 500 : 400,
-                  fontSize: "0.7rem",
-                }}
+                style={{ color: "hsl(var(--terminal))", fontWeight: 500, fontSize: "0.72rem" }}
               >
-                {line || "\u00A0"}
+                <TypedLine text={entry.content[0] || ""} speed={28} />
               </div>
-            ))}
+            ) : (
+              entry.content.map((line, i) => (
+                <div
+                  key={i}
+                  className="leading-relaxed whitespace-pre"
+                  style={{
+                    color: lineColor(entry, line),
+                    fontWeight: entry.type === "input" ? 500 : 400,
+                    fontSize: "0.7rem",
+                  }}
+                >
+                  {line || "\u00A0"}
+                </div>
+              ))
+            )}
           </motion.div>
         ))}
+        {contactFormOpen && onSubmitContact && onCancelContact && (
+          <ContactForm onSubmit={onSubmitContact} onCancel={onCancelContact} />
+        )}
         <div ref={bottomRef} />
       </div>
 
