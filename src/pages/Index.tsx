@@ -32,7 +32,18 @@ export default function Index() {
     navigateHistory,
     closeView,
     inputRef,
+    theme,
+    contactFormOpen,
+    submitContact,
+    cancelContact,
   } = useTerminal();
+
+  // Apply CRT class on body
+  useEffect(() => {
+    if (theme === "crt") document.body.classList.add("crt-active");
+    else document.body.classList.remove("crt-active");
+    return () => document.body.classList.remove("crt-active");
+  }, [theme]);
 
   const handleTriggerFailure = useCallback(() => {
     setGlitching(true);
