@@ -19,6 +19,7 @@ export interface Command {
 
 export const COMMANDS: Command[] = [
   { name: "help",          description: "List all available commands" },
+  { name: "whoami",        description: "Engineer identity banner" },
   { name: "about",         description: "Backend engineer profile" },
   { name: "skills",        description: "Tech stack and capabilities" },
   { name: "projects",      description: "List all deployed systems" },
@@ -27,14 +28,15 @@ export const COMMANDS: Command[] = [
   { name: "open <name>",   description: "Open system dashboard",  usage: "open second-brain" },
   { name: "monitor",       description: "Global monitoring dashboard" },
   { name: "api",           description: "API explorer interface" },
-  { name: "resume",        description: "View / download resume" },
-  { name: "contact",       description: "Contact information" },
+  { name: "resume",        description: "Download resume PDF" },
+  { name: "contact",       description: "Contact info ('contact --send' to message)" },
+  { name: "theme <mode>",  description: "Toggle CRT effect", usage: "theme crt | theme default" },
   { name: "clear",         description: "Clear terminal output" },
 ];
 
 export const COMMAND_NAMES = [
-  "help", "about", "skills", "projects", "experience", "achievements",
-  "open", "monitor", "api", "resume", "contact", "clear",
+  "help", "whoami", "about", "skills", "projects", "experience", "achievements",
+  "open", "monitor", "api", "resume", "contact", "theme", "clear",
 ];
 
 export const SYSTEM_SLUGS = [
