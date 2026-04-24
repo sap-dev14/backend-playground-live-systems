@@ -40,14 +40,14 @@ function lineColor(entry: TerminalEntry, line: string): string {
   return "hsl(var(--muted-foreground))";
 }
 
-export default function Terminal({ history, onExecute, onNavigateHistory, inputRef }: Props) {
+export default function Terminal({ history, onExecute, onNavigateHistory, inputRef, contactFormOpen, onSubmitContact, onCancelContact }: Props) {
   const [input, setInput] = useState("");
   const [suggestion, setSuggestion] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [history]);
+  }, [history, contactFormOpen]);
 
   // Auto-complete
   useEffect(() => {
