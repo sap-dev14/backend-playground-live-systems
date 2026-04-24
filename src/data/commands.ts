@@ -227,6 +227,8 @@ export const CONTACT_LINES = [
   "  PREF      : Kafka · Redis · Node.js · System Design · APIs",
   "",
   "  Response SLA: <24h",
+  "",
+  "  >> run 'contact --send' to compose a message in-terminal",
 ];
 
 export const RESUME_LINES = [
@@ -238,6 +240,35 @@ export const RESUME_LINES = [
   "  Role     : Backend Engineer — Distributed Systems",
   "  Updated  : 2025",
   "",
-  "  >> resume available at: github.com/Saptadeep717",
-  "  >> reach out via: saptadeep.sen14@gmail.com",
+  "  >> downloading saptadeep_sen_resume.pdf ...",
+  "  >> [OK] transfer complete — check your downloads",
+];
+
+export const WHOAMI_LINES = [
+  "  ███████╗ █████╗ ██████╗ ████████╗ █████╗ ██████╗ ███████╗███████╗██████╗ ",
+  "  ██╔════╝██╔══██╗██╔══██╗╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██╔════╝██╔══██╗",
+  "  ███████╗███████║██████╔╝   ██║   ███████║██║  ██║█████╗  █████╗  ██████╔╝",
+  "  ╚════██║██╔══██║██╔═══╝    ██║   ██╔══██║██║  ██║██╔══╝  ██╔══╝  ██╔═══╝ ",
+  "  ███████║██║  ██║██║        ██║   ██║  ██║██████╔╝███████╗███████╗██║     ",
+  "  ╚══════╝╚═╝  ╚═╝╚═╝        ╚═╝   ╚═╝  ╚═╝╚═════╝ ╚══════╝╚══════╝╚═╝     ",
+  "",
+  "  uid=1000(saptadeep) gid=1000(engineers) groups=1000(engineers),27(distributed-sys),42(kafka),99(redis)",
+  "  shell=/bin/bash · home=/home/saptadeep · location=Bengaluru, IN",
+  "  role=Software Development Engineer @ Reckonsys Tech Labs",
+  "  specialty=distributed systems · event-driven architecture · high-concurrency backends",
+  "",
+  "  >> type 'about' for full profile",
+];
+
+export const THEME_CRT_LINES = [
+  "$ theme crt",
+  "  [VFX] enabling CRT scanline + vignette overlay",
+  "  [OK]  rendering at 60Hz refresh — phosphor green tube engaged",
+  "  >> run 'theme default' to disable",
+];
+
+export const THEME_DEFAULT_LINES = [
+  "$ theme default",
+  "  [VFX] disabling CRT overlay",
+  "  [OK]  flat panel mode restored",
 ];
