@@ -3,7 +3,7 @@ import { useCommandParser } from "./useCommandParser";
 
 export interface TerminalEntry {
   id: number;
-  type: "input" | "output" | "error" | "system";
+  type: "input" | "output" | "error" | "system" | "typed";
   content: string[];
 }
 
@@ -29,10 +29,22 @@ export function useTerminal() {
         "  │  4 systems operational · Kafka · Redis · Temporal │",
         "  └──────────────────────────────────────────────────┘",
         "",
-        "  Type 'help' to list all commands",
-        "  Type 'about' for engineer profile",
+      ],
+    },
+    {
+      id: entryId++,
+      type: "typed",
+      content: ["Welcome to Saptadeep's system. Type 'help' to explore..."],
+    },
+    {
+      id: entryId++,
+      type: "system",
+      content: [
+        "",
+        "  Type 'whoami' for engineer banner",
         "  Type 'projects' to explore deployed systems",
         "  Type 'open second-brain' to inspect architecture",
+        "  Type 'theme crt' to enable retro CRT mode",
         "",
       ],
     },
@@ -40,7 +52,13 @@ export function useTerminal() {
   const [activeView, setActiveView] = useState<ActiveView>({ type: "terminal" });
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
+  const [theme, setTheme] = useState<"default" | "crt">("default");
+  const [contactFormOpen, setContactFormOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const appendOutput = useCallback((content: string[]) => {
+    setHistory(prev => [...prev, { id: entryId++, type: "output", content }]);
+  }, []);
 
   const execute = useCallback(
     (input: string) => {
@@ -98,12 +116,48 @@ export function useTerminal() {
           }
           break;
 
+        case "download": {
+          appendOutput([
+            "$ wget " + result.url,
+            "  resolving downloads.saptadeep-sys... 200 OK",
+            `  saving to: ./${result.filename}`,
+            "  [█████████████████████████████████] 100%",
+            `  '${result.filename}' saved.`,
+          ]);
+          // trigger actual download
+          const a = document.createElement("a");
+          a.href = result.url;
+          a.download = result.filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          break;
+        }
+
+        case "contact-form":
+          appendOutput([
+            "$ contact --send",
+            "  [FORM] composing message — fill the fields below",
+            "  [TIP]  press ESC to cancel",
+          ]);
+          setContactFormOpen(true);
+          break;
+
+        case "theme":
+          setTheme(result.mode);
+          appendOutput(
+            result.mode === "crt"
+              ? ["$ theme crt", "  [VFX] CRT scanlines + vignette ENABLED", "  >> 'theme default' to disable"]
+              : ["$ theme default", "  [VFX] CRT mode DISABLED"]
+          );
+          break;
+
         case "clear":
           setHistory([]);
           break;
       }
     },
-    [parse]
+    [parse, appendOutput]
   );
 
   const navigateHistory = useCallback(
@@ -129,5 +183,35 @@ export function useTerminal() {
     ]);
   }, []);
 
-  return { history, activeView, execute, navigateHistory, closeView, inputRef };
+  const submitContact = useCallback((name: string, email: string, message: string) => {
+    setContactFormOpen(false);
+    appendOutput([
+      "$ sendmail -t saptadeep.sen14@gmail.com",
+      `  [SMTP] from: ${name} <${email}>`,
+      `  [SMTP] subject: portfolio contact (${message.length} chars)`,
+      "  [SMTP] connecting to mx1.gmail.com:25...           [OK]",
+      "  [SMTP] STARTTLS handshake...                       [OK]",
+      "  [SMTP] DATA written, queued message-id=<msg_847f>  [OK]",
+      "  [DONE] message delivered — Saptadeep typically replies within 24h",
+      `  >> reach out anytime at saptadeep.sen14@gmail.com`,
+    ]);
+  }, [appendOutput]);
+
+  const cancelContact = useCallback(() => {
+    setContactFormOpen(false);
+    appendOutput(["  [CANCEL] contact form aborted (ESC)"]);
+  }, [appendOutput]);
+
+  return {
+    history,
+    activeView,
+    execute,
+    navigateHistory,
+    closeView,
+    inputRef,
+    theme,
+    contactFormOpen,
+    submitContact,
+    cancelContact,
+  };
 }
