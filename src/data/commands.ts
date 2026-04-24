@@ -7,8 +7,9 @@ export type CommandResult =
   | { type: "view"; view: "about" | "skills" | "projects" | "experience" | "monitor" | "api" | "dashboard"; payload?: string }
   | { type: "clear" }
   | { type: "error"; message: string }
-  | { type: "download"; filename: string }
-  | { type: "contact" };
+  | { type: "download"; filename: string; url: string }
+  | { type: "contact-form" }
+  | { type: "theme"; mode: "crt" | "default" };
 
 export interface Command {
   name: string;
