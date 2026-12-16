@@ -186,14 +186,14 @@ export function useTerminal() {
   const submitContact = useCallback((name: string, email: string, message: string) => {
     setContactFormOpen(false);
     appendOutput([
-      "$ sendmail -t saptadeep.sen14@gmail.com",
+      "$ sendmail -t sen.saptadeep14@gmail.com",
       `  [SMTP] from: ${name} <${email}>`,
       `  [SMTP] subject: portfolio contact (${message.length} chars)`,
       "  [SMTP] connecting to mx1.gmail.com:25...           [OK]",
       "  [SMTP] STARTTLS handshake...                       [OK]",
       "  [SMTP] DATA written, queued message-id=<msg_847f>  [OK]",
       "  [DONE] message delivered — Saptadeep typically replies within 24h",
-      `  >> reach out anytime at saptadeep.sen14@gmail.com`,
+      `  >> reach out anytime at sen.saptadeep14@gmail.com`,
     ]);
   }, [appendOutput]);
 

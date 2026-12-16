@@ -206,29 +206,26 @@ export const SYSTEMS: SystemData[] = [
     name: "AI Assistant Backend",
     slug: "ai-assistant-backend",
     status: "OPERATIONAL",
-    description: "Distributed event-driven AI backend (production @ VISCR AI). Processes 3K–5K messages/day with 700+ concurrent sessions at <50ms p99. Exactly-once delivery via idempotent consumers + DLQs. Zero message loss in production.",
+    description: "Event-driven AI messaging backend built at VISCR AI. Sustained 1,000+ concurrent sessions at <50ms p99; asynchronous persistence and idempotent DLQ recovery cut chat latency by 20%.",
     techStack: ["Node.js", "Kafka", "Redis", "Temporal", "PostgreSQL", "Docker"],
-    scale: "3K–5K messages/day",
-    concurrency: "700+ sessions",
+    scale: "1,000+ concurrent sessions",
+    concurrency: "1,000+ sessions",
     latency: "<50ms p99",
     uptime: "99.87%",
-    metrics: { rps: 58, activeUsers: 712, p50: 22, p95: 44, p99: 49, errorRate: 0.01 },
+    metrics: { rps: 58, activeUsers: 1000, p50: 22, p95: 44, p99: 49, errorRate: 0.01 },
     extraMetrics: {
-      "Messages/day":          "3,000 – 5,000",
-      "Concurrent sessions":   "700+",
+      "Concurrent sessions":   "1,000+",
       "Latency p99":           "<50ms",
-      "Message loss":          "0 (zero in production)",
-      "Kafka partitions":      "Optimised for throughput",
-      "Cache hit rate":        "~78%",
-      "DLQ rate":              "<0.1%",
+      "Chat latency":          "20% reduction via async persistence",
+      "Recovery":              "Idempotent DLQ recovery",
     },
     nodes: [
       { id: "client",     label: "API Client",         type: "client",   x: 4,  y: 42, status: "OPERATIONAL", tooltip: "Mobile / Web client" },
       { id: "gateway",    label: "API Gateway",         type: "gateway",  x: 18, y: 42, status: "OPERATIONAL", tooltip: "Auth + rate limiting" },
       { id: "producer",   label: "Kafka Producer",      type: "service",  x: 32, y: 25, status: "OPERATIONAL", tooltip: "Partitioned by session_id for ordering" },
       { id: "topics",     label: "Kafka Topics",        type: "queue",    x: 48, y: 25, status: "OPERATIONAL", tooltip: "msg-inbound, msg-processed, dlq" },
-      { id: "consumer",   label: "Idempotent Consumer", type: "service",  x: 64, y: 25, status: "OPERATIONAL", tooltip: "Dedup by msg_id — exactly-once guarantee" },
-      { id: "redis",      label: "Redis Cache",         type: "cache",    x: 48, y: 58, status: "OPERATIONAL", tooltip: "LRU session cache — 78% hit rate, TTL 3600s" },
+      { id: "consumer",   label: "Idempotent Consumer", type: "service",  x: 64, y: 25, status: "OPERATIONAL", tooltip: "Deduplicates message processing by msg_id" },
+      { id: "redis",      label: "Redis Cache",         type: "cache",    x: 48, y: 58, status: "OPERATIONAL", tooltip: "Low-latency session state cache" },
       { id: "temporal",   label: "Temporal Engine",     type: "service",  x: 64, y: 58, status: "OPERATIONAL", tooltip: "Runtime context-aware workflow execution" },
       { id: "ai",         label: "AI Service",          type: "external", x: 80, y: 38, status: "OPERATIONAL", tooltip: "LLM inference — excluded from p99 SLA" },
       { id: "dlq",        label: "DLQ",                 type: "queue",    x: 80, y: 62, status: "OPERATIONAL", tooltip: "Poison pill isolation — never blocks main consumer" },
@@ -247,7 +244,7 @@ export const SYSTEMS: SystemData[] = [
     endpoints: [
       {
         method: "POST", path: "/api/v1/messages",
-        description: "Ingest message — Kafka produced, exactly-once via idempotent consumer",
+        description: "Ingest message into Kafka; idempotent processing and DLQ recovery",
         requestBody: { sessionId: "sess_701", userId: "u_4421", message: "string", msgId: "a7f3-uuid" },
         response: { queued: true, msgId: "a7f3-uuid", partition: 2, offset: 18420 },
         statusCode: 202, latency: 47,
@@ -268,29 +265,29 @@ export const SYSTEMS: SystemData[] = [
     engineeringDecisions: [
       {
         title: "Kafka over RabbitMQ",
-        reason: "High throughput (5K msgs/day with burst capacity). Partitioned topics enable parallel processing at scale. Replay capability — reprocess from any offset on failure. Persistent log — messages survive consumer crashes. RabbitMQ would lose unacked messages on crash."
+        reason: "Kafka carries events between chat clients and ML models. Partitioned topics enable parallel processing, while the persistent log supports replay after consumer failures."
       },
       {
         title: "Exactly-once delivery design",
-        reason: "AI assistant cannot process the same message twice. Duplicate = double billing + broken conversation state. Idempotent consumers + DLQs = zero message loss guarantee. DLQ captures poison pills without blocking the main pipeline."
+        reason: "Retries and consumer recovery can deliver work more than once. Idempotent handling limits duplicate side effects, while DLQ recovery isolates messages that cannot be processed normally."
       },
       {
         title: "Redis caching for sessions",
-        reason: "Session state needs <5ms reads. 700+ concurrent sessions = heavy DB load without cache. LRU eviction keeps hot sessions in memory. ~78% cache hit rate reduces AI service calls significantly. TTL 3600s auto-expires stale sessions."
+        reason: "Redis keeps session state available with low-latency reads as the messaging backend serves 1,000+ concurrent sessions."
       },
       {
         title: "Temporal workflow engine",
-        reason: "Replaced static DAG path splitting with runtime context-aware execution. Supports deterministic multi-parent merges, dynamic branching, and nested workflows. Result: ~40% automation correctness improvement, 2× supported workflow patterns."
+        reason: "Replaced a linear-only static DAG engine that failed on complex graphs. Runtime context, multi-parent merges, and dynamic branching allow those workflows to run successfully."
       },
     ],
     challenges: [
       {
         title: "Race conditions in concurrent session updates",
-        detail: "700+ sessions updating state simultaneously. Risk: lost updates, stale reads, corrupted state. Fix: Redis atomic operations + careful key design with versioned writes. Lesson: Shared mutable state at scale requires atomic primitives."
+        detail: "More than 1,000 concurrent sessions create pressure on shared session state. Redis-backed state and idempotent processing help keep retries from multiplying side effects."
       },
       {
         title: "Exactly-once delivery in distributed system",
-        detail: "Network failures cause duplicate message delivery by default. Fix: Idempotent consumer with deduplication by msg_id. DLQ for unprocessable messages — never blocks the main consumer. Lesson: At-least-once is the default; exactly-once requires explicit design."
+        detail: "Retries after network or consumer failures can repeat a message. Idempotent processing and DLQ recovery contain repeated or unprocessable work without claiming end-to-end exactly-once delivery."
       },
     ],
   },
